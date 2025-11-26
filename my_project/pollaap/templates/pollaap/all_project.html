@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% load static %}
+ {% block title %}
+    project page
+    {% endblock %}
+
+
+{% block content %}
+<h1>
+    it's new django project | project page
+</h1>
+
+<!-- Dynamic image -->
+ 
+{% for project in project %}
+   <div class = "project-item" >
+    <img src = "{{project.image.url}}"alt="">
+    <h3 class="text-2xl font-bold">{{project.name}}</h3>
+    <a href="{% url 'project_detail' project.id %}">
+        <button
+            type = "button"
+            class="inline-flex items-center justify-center px-4 py-2
+            border border-transparent text-sm font-medium rounded_md
+            ">
+            {{project.type}} - {{project_id}}
+        </button>
+    </a>
+   </div>
+{% endfor  %}
+
+                 <!-- ------Static image------ -->
+
+<!-- jb aap my template folder ho gy to asy path  any gy   -->
+
+<!-- <img src="{% static 'pollaap/images/download.jpeg' %}" alt="download"> -->
+
+<!-- jb template folder  project my ho gy to phr path asy ho gy -->
+
+<!-- <img src="{% static 'images/download.jpeg' %}" alt="download" width="200"> -->
+
+
+{% endblock%}
+
+
+<!-- 
+    {% load static %}
+    {% static ' '%} -->
+
+
+    
